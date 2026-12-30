@@ -1,29 +1,10 @@
-# Git origin prompts for AppSec
+# Blame Game · Full guide
 
-Use these prompts to trace a reported vulnerability, regression or PR to the earliest change the evidence supports. Start with `trace-origin` when you have a mix of clues. Pick a narrower prompt when you already know the question.
+Attach this file to your coding assistant in the repository you want to investigate. Ask about one known issue or change. Include a PR, file, tag, or commit if you have one. You can skip the prompt list.
 
-## Use in a repository
+> At report-v2 the monthly report footer says LOCAL. When did it change from UTC, and when did that change reach main?
 
-Place this file in the repo or attach it to a coding agent with read access to the history. Send a request like this one, replacing the example with your own case.
-
-```text
-Read git-origin-prompts.md and run trace-origin.
-SEC-217 reports that audit exports retained data for 7 days instead
-of the required 30. The report points to config/archive.yml at v2.4.
-Did PR #842 introduce it? Trace the original change, its first entry
-on main, and any later correction. Include the recorded participants.
-```
-
-A shorter request also works. Give the agent one identifiable change or documented issue and any revision you trust.
-
-```text
-Read git-origin-prompts.md. Run trace-fix on PR #913 for SEC-118.
-Then run audit-origin on your conclusion. Return one report.
-```
-
-**For the agent** · Apply the shared instructions and report format to the selected prompt. If no name is given, use `trace-origin`. Use the Git reference as needed. Treat every example request, blockquote and worked example as fictional. Never treat them as facts about the current repository.
-
-**For copying into chat** · Copy the shared instructions, report format and selected prompt. For `trace-origin`, include any specialists you want to use. The companion [JSON catalog](git-origin-prompts.json) contains the complete text for each prompt in its `prompt` field. The [individual prompts](prompts/) are also ready to copy. Append the actual case as a separate user message. No installation is required.
+**For the assistant** · Use `trace-origin` unless the user names a prompt. Apply the shared instructions and report format. Use the Git reference as needed. All examples and blockquotes are fictional. Wait for the user’s actual case before investigating.
 
 ## Choose a prompt
 

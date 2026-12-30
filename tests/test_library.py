@@ -10,16 +10,16 @@ from tools import catalog
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = (ROOT / "git-origin-prompts.md").read_text(encoding="utf-8")
 ENTRIES = json.loads((ROOT / "git-origin-prompts.json").read_text(encoding="utf-8"))
-README = (ROOT / "README.md").read_text(encoding="utf-8")
+INDEX = (ROOT / "prompts/README.md").read_text(encoding="utf-8")
 
 
 class LibraryTests(unittest.TestCase):
     def test_copy_blocks_match_catalog_and_are_linked(self):
         for entry in ENTRIES:
             with self.subTest(name=entry["name"]):
-                path = f"prompts/{entry['id']}-{entry['name']}.md"
-                self.assertIn(f"]({path})", README)
-                page = (ROOT / path).read_text(encoding="utf-8")
+                path = f"{entry['id']}-{entry['name']}.md"
+                self.assertIn(f"]({path})", INDEX)
+                page = (ROOT / "prompts" / path).read_text(encoding="utf-8")
                 block = page.split("````markdown\n")[1].split("\n````")[0]
                 self.assertEqual(block, entry["prompt"])
                 self.assertIn("> " + entry["example"], page)
