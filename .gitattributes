@@ -1,0 +1,3 @@
+* text=auto eol=lf
+/prompts/*.md linguist-generated=true
+/git-origin-prompts.json linguist-generated=true
